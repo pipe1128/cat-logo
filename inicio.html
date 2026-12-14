@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2eb">
+  <meta name="description" content="Relojes para acompañar cada momento. Descubre la colección Kairós one.">
+  <title>Kairós one — Relojes con carácter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="inicio.css">
+</head>
+<body>
+  <div class="topline">TIEMPO PARA TI <span>·</span> Envíos a toda Colombia</div>
+  <header class="site-header">
+    <a class="wordmark" href="#" aria-label="Kairós one, inicio">kairós<span> one</span><i>.</i></a>
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a href="#coleccion">Colección</a>
+      <a href="#historia">Nuestra esencia</a>
+    </nav>
+    <a class="bag" href="#coleccion" aria-label="Ver selección">
+      <span class="bag-label">Tu selección</span>
+      <span class="bag-count" id="bag-count" aria-live="polite">0</span>
+    </a>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> RELOJERÍA CON INTENCIÓN</p>
+        <h1 id="hero-title">El tiempo<br>también <em>se viste.</em></h1>
+        <p class="hero-description">Piezas que hablan de ti, desde la primera mirada hasta el último minuto del día.</p>
+        <a class="button button-dark" href="#coleccion">Explorar colección <span aria-hidden="true">↘</span></a>
+        <div class="hero-note"><span class="note-star">✳</span> Encuentra el que marca tu momento</div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-orbit orbit-one"></div>
+        <div class="hero-orbit orbit-two"></div>
+        <div class="hero-sticker">K<br><small>O</small></div>
+        <svg class="hero-watch" viewBox="0 0 300 500" role="img">
+          <defs>
+            <linearGradient id="heroBand" x1="0" x2="1">
+              <stop offset="0" stop-color="#343c35"/>
+              <stop offset=".5" stop-color="#596452"/>
+              <stop offset="1" stop-color="#303830"/>
+            </linearGradient>
+            <linearGradient id="heroCase" x1="0" y1="0" x2="1" y2="1">
+              <stop stop-color="#f8e9be"/>
+              <stop offset=".5" stop-color="#b88749"/>
+              <stop offset="1" stop-color="#eed9a5"/>
+            </linearGradient>
+            <radialGradient id="heroFace" cx=".35" cy=".25">
+              <stop stop-color="#f8f2e4"/>
+              <stop offset="1" stop-color="#d8cdb5"/>
+            </radialGradient>
+          </defs>
+          <path d="M108 12h84l20 139H88zM88 349h124l-20 139h-84z" fill="url(#heroBand)"/>
+          <path d="M125 32h50l10 91h-70zM110 375h80l-10 92h-60z" fill="#75806b" opacity=".55"/>
+          <rect x="83" y="130" width="134" height="226" rx="43" fill="url(#heroCase)"/>
+          <rect x="91" y="138" width="118" height="210" rx="37" fill="#202c27"/>
+          <circle cx="150" cy="243" r="95" fill="url(#heroFace)"/>
+          <circle cx="150" cy="243" r="84" fill="none" stroke="#b48b54" stroke-width="1.5"/>
+          <g stroke="#39443c" stroke-width="3" stroke-linecap="round">
+            <path d="M150 168v10M150 308v10M75 243h10M215 243h10"/>
+            <path d="m97 190 7 7m92 92 7 7m0-106-7 7m-92 92-7 7"/>
+          </g>
+          <path d="m150 243 0-48m0 48 36 18" fill="none" stroke="#344139" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="150" cy="243" r="5" fill="#b88749"/>
+          <circle cx="216" cy="207" r="7" fill="#caa96b"/>
+          <path d="M124 145h52M124 341h52" stroke="#eed9a5" stroke-width="3" opacity=".8"/>
+        </svg>
+        <span class="hero-caption">01 / TIEMPO PROPIO</span>
+      </div>
+    </section>
+
+    <section class="collection section-wrap" id="coleccion" aria-labelledby="collection-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> SELECCIÓN KAIRÓS</p>
+          <h2 id="collection-title">Encuentra tu <em>ritmo.</em></h2>
+        </div>
+        <p class="section-aside">Una colección para los días que se sienten<br>y los momentos que se quedan.</p>
+      </div>
+
+      <div class="catalog-tools">
+        <div class="filters" role="group" aria-label="Filtrar relojes">
+          <button class="filter-chip is-active" type="button" data-filter="todos" aria-pressed="true">Todos <span id="product-count">0</span></button>
+          <button class="filter-chip" type="button" data-filter="clasico" aria-pressed="false">Clásicos</button>
+          <button class="filter-chip" type="button" data-filter="moderno" aria-pressed="false">Modernos</button>
+          <button class="filter-chip" type="button" data-filter="deportivo" aria-pressed="false">Deportivos</button>
+        </div>
+        <label class="brand-select">
+          <span class="visually-hidden">Filtrar por marca</span>
+          <select id="brand-filter" aria-label="Filtrar por marca">
+            <option value="todas">Todas las marcas</option>
+          </select>
+        </label>
+        <label class="search-box">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <span class="visually-hidden">Buscar reloj</span>
+          <input id="search" type="search" placeholder="Buscar en la colección" autocomplete="off">
+        </label>
+      </div>
+
+      <p class="price-note">Precios en COP según la lista proporcionada · Fotografías de los modelos del catálogo</p>
+      <div class="product-grid" id="product-grid"></div>
+      <p class="empty-state" id="empty-state" hidden>No encontramos relojes con esa búsqueda. Prueba con otro término.</p>
+    </section>
+
+    <section class="brand-note" id="historia">
+      <span class="brand-sun" aria-hidden="true">✳</span>
+      <p class="eyebrow">KAIRÓS ONE · EL INSTANTE QUE IMPORTA</p>
+      <h2>Tu tiempo.<br><em>Tu manera.</em></h2>
+      <p>Creemos que cada día merece su propio ritmo. Elige una pieza que te recuerde vivirlo a tu manera.</p>
+      <a class="text-link" href="#coleccion">Descubrir la colección <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="wordmark footer-mark" href="#">kairós<span> one</span><i>.</i></a>
+    <p>Un buen momento empieza contigo.</p>
+    <span>© 2026 Kairós one · Precios de lista</span>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    (function () {
+      var productData = [
+        ["G-FOX", "Reloj G-FOX con Bisel Ranurado y Correa Deportiva", 155000],
+        ["G-FOX", "Reloj G-FOX con Escala Taquimétrica y Correa con Pespuntes", 160000],
+        ["G-FOX", "Reloj G-FOX Redondo con Esfera Texturizada y Correa con Pespuntes", 160000],
+        ["G-FOX", "Reloj G-FOX Redondo con Bisel Cepillado y Correa Texturizada", 160000],
+        ["G-FOX", "Reloj G-FOX de Cuarzo con Bisel Numerado y Correa Texturizada", 160000],
+        ["G-FOX", "Reloj G-FOX Tonneau con Caja Transparente", 160000],
+        ["G-FOX", "Reloj G-FOX Tonneau con Correa Deportiva", 160000],
+        ["G-FOX", "Reloj G-FOX con Bisel Estriado y Fechador con Lupa", 165000],
+        ["G-FOX", "Reloj G-FOX Tonneau con Esfera Esqueletizada y Brazalete Metálico", 165000],
+        ["G-FOX", "Reloj G-FOX Cuadrado con Esfera Geométrica y Brazalete Metálico", 165000],
+        ["G-FOX", "Reloj G-FOX Cuadrado con Brazalete Metálico", 165000],
+        ["G-FOX", "Reloj G-FOX Cuadrado con Correa de Costuras Visibles", 165000],
+        ["G-FOX", "Reloj G-FOX Tonneau con Brazalete Metálico", 165000],
+        ["G-FOX", "Reloj G-FOX con Pedrería Decorativa y Brazalete Integrado", 170000],
+        ["G-FOX", "Reloj G-FOX Calavera con Correa Adicional", 170000],
+        ["G-FOX", "Reloj G-FOX Redondo con Bisel Numerado", 195000],
+        ["G-FOX", "Relojes G-Fox Love Dorados (Esfera Plateada con Día y Fecha)", 210000],
+        ["G-FOX", "Relojes G-Fox Bicolor Plateado y Dorado (Esfera Clara con Día y Fecha)", 210000],
+        ["G-FOX", "Relojes G-Fox Dorados (Esfera Clara con Diseño de Panal)", 210000],
+        ["G-FOX", "Reloj G-FOX con Tres Subesferas y Correa con Costuras Visibles", 215000],
+        ["G-FOX", "Reloj G-FOX Tonneau con Esfera Calada y Correa Ranurada", 220000],
+        ["G-FOX", "Reloj G-FOX Octagonal con Esfera en X", 220000],
+        ["G-FOX", "Reloj G-FOX con Esfera Abierta y Bisel Estriado", 220000],
+        ["G-FOX", "Reloj G-FOX Clásico con Día y Fecha", 150000],
+        ["G-FOX", "Reloj G-FOX con Brazalete Integrado y Esfera Acanalada", 150000],
+
+        ["Curren", "Reloj Curren Blanche Bicolor con Esfera Plateada", 135000],
+        ["Curren", "Reloj Curren Blanche Plateado (Esfera Azul Clara con Detalles Brillantes)", 135000],
+        ["Curren", "Reloj Curren Rectangular Plateado (Esfera Negra y Números Romanos)", 135000],
+        ["Curren", "Reloj Curren Bicolor con Esfera Blanca y Bisel Dorado", 140000],
+        ["Curren", "Reloj Curren Bicolor Plateado y Dorado (Esfera Clara con Diseño de Panal)", 140000],
+        ["Curren", "Reloj Curren Blanche Bicolor con Esfera Negra y Detalles Brillantes", 155000],
+        ["Curren", "Reloj Curren Blanche Bicolor (Esfera Negra y Bisel con Brillantes)", 155000],
+        ["Curren", "Reloj Curren Blanche Azul y Dorado (Correa de Malla)", 155000],
+        ["Curren", "Reloj Curren con Caja Tonneau y Esfera Estilo Esqueleto", 180000],
+        ["Curren", "Reloj Curren Negro (Diseño Esqueleto y Detalles Rojos)", 180000],
+        ["Curren", "Reloj Curren Negro y Gris (Caja Tonneau con Detalles Dorados)", 180000],
+        ["Curren", "Reloj Curren Tonneau con Esfera en Capas", 185000],
+        ["Curren", "Reloj Curren Deportivo con Correa Flexible", 185000],
+        ["Curren", "Reloj Curren Blanco y Oro Rosa (Bisel Negro)", 185000],
+        ["Curren", "Reloj Curren con Esfera Azul Texturizada y Correa Negra", 195000],
+        ["Curren", "Reloj Curren Rectangular con Números Romanos", 200000],
+        ["Curren", "Reloj Curren con Esfera Texturizada y Brazalete Metálico", 200000],
+        ["Curren", "Reloj Curren con Caja Angular y Brazalete Metálico", 200000],
+        ["Curren", "Reloj Curren Deportivo con Bisel Numerado y Brazalete Integrado", 200000],
+        ["Curren", "Reloj Curren Deportivo con Brazalete Metálico y Esfera en Capas", 200000],
+        ["Curren", "Reloj Curren Deportivo con Caja Tonneau y Correa Integrada", 200000],
+        ["Curren", "Reloj Curren Deportivo con Brazalete Metálico y Fecha Panorámica", 200000],
+        ["Curren", "Reloj Curren con Bisel Pulido y Brazalete Metálico", 200000],
+        ["Curren", "Reloj Curren Deportivo con Brazalete Metálico y Escala Taquimétrica", 200000],
+        ["Curren", "Reloj Curren Deportivo con Bisel Numerado y Brazalete Metálico", 200000],
+        ["Curren", "Reloj Curren con Brazalete Metálico y Bisel Facetado", 200000],
+        ["Curren", "Reloj Curren Deportivo con Brazalete Metálico", 200000],
+        ["Curren", "Reloj Curren Deportivo con Correa Café y Detalles Rojos", 200000],
+        ["Curren", "Reloj Curren con Esfera Gris y Correa Negra", 200000],
+        ["Curren", "Reloj Curren Deportivo con Esfera Azul y Correa Camel", 200000],
+        ["Curren", "Reloj Curren Negro con Esfera Dorada", 200000],
+        ["Curren", "Reloj Curren Bicolor con Esfera Estilo Esqueletado", 200000],
+        ["Curren", "Reloj Curren Plateado (Esfera Clara y Detalles Dorados)", 200000],
+
+        ["Baltick", "Reloj Baltick con Caja de Bordes Redondeados y Fecha", 125000],
+        ["Baltick", "Reloj Baltick con Bisel de Hojas y Brazalete Metálico", 135000],
+        ["Baltick", "Reloj Baltick con Bisel de Pedrería y Esfera Concéntrica", 135000],
+        ["Baltick", "Reloj Baltick con Caja Geométrica y Esfera Minimalista", 135000],
+        ["Baltick", "Reloj Baltick con Bisel e Índices de Pedrería", 135000],
+        ["Baltick", "Reloj Baltick con Esfera Radial y Brazalete Metálico", 135000],
+        ["Baltick", "Reloj Baltick Plateado con Esfera Naranja y Ventana de Fecha", 135000],
+        ["Baltick", "Reloj Baltick Dorado con Esfera Clara y Bisel de Cristales", 135000],
+        ["Baltick", "Reloj Baltick Plateado con Esfera Clara y Bisel de Cristales", 135000],
+        ["Baltick", "Reloj Baltick Plateado con Esfera Verde y Bisel de Cristales", 135000],
+        ["Baltick", "Reloj Baltick Dorado Clásico con Bisel Texturizado y Brazalete Metálico", 135000],
+        ["Baltick", "Reloj Baltick Dorado Minimalista con Esfera Champagne", 135000],
+        ["Baltick", "Reloj Baltick Plateado con Esfera Negra Minimalista", 135000],
+        ["Baltick", "Reloj Baltick Bicolor Plateado y Dorado con Cristales", 135000],
+        ["Baltick", "Reloj Baltick Plateado con Esfera Gris y Detalles Dorados", 135000],
+        ["Baltick", "Reloj Baltick Plateado con Esfera Negra Texturizada", 135000],
+        ["Baltick", "Reloj Baltick Dorado Minimalista con Esfera Blanca", 135000],
+        ["Baltick", "Reloj Baltick Plateado Minimalista con Esfera Clara", 135000],
+        ["Baltick", "Reloj Baltick con Esfera Geométrica y Números Romanos", 140000],
+        ["Baltick", "Reloj Baltick con Esfera de Líneas Horizontales y Brazalete Metálico", 145000],
+        ["Baltick", "Reloj Baltick con Bisel Texturizado y Esfera en Relieve", 145000],
+        ["Baltick", "Reloj Baltick con Caja Geométrica y Brazalete Integrado", 145000],
+        ["Baltick", "Reloj Baltick con Esfera Cuadriculada y Correa Flexible", 195000],
+        ["Baltick", "Reloj Baltick con Caja Tipo Barril y Brazalete Metálico", 195000],
+
+        ["Razza", "Reloj Razza Negro y Rose Gold con Cristales y Números Romanos", 155000],
+        ["Razza", "Reloj Razza Dorado Multifunción con Esfera Blanca y Números Romanos", 190000],
+        ["Razza", "Reloj Razza Dorado Minimalista con Esfera Champagne", 190000],
+        ["Razza", "Reloj Razza Plateado Multifunción con Cristales y Esfera Blanca", 190000],
+        ["Razza", "Reloj Razza Dorado Multifunción con Esfera Blanca", 190000],
+
+        ["Loto", "Reloj Loto Cronógrafo Dorado con Esfera Negra y Correa de Silicona Negra", 205000],
+        ["Loto", "Reloj Loto Skeleton Transparente Negro y Dorado", 240000],
+        ["Loto", "Reloj Loto Skeleton Transparente con Correa Azul", 240000],
+        ["Loto", "Reloj Loto Skeleton Transparente con Correa Roja", 240000],
+        ["Loto", "Reloj Loto Skeleton Transparente con Correa Gris", 240000],
+        ["Casio", "Reloj Casio Edifice Cronógrafo Negro con Correa de Cuero y Detalles Dorados", 340000],
+
+        ["Kegio", "Reloj Kegio con Esfera Asimétrica y Correa Perforada", 110000],
+        ["Invicta", "Reloj Invicta con Dragón en Relieve y Correa Flexible", 120000],
+        ["D-Ziner", "Reloj D-Ziner con Bisel de Pedrería y Correa Texturizada", 170000],
+        ["D-Ziner", "Reloj D-Ziner con Caja Tipo Barril y Brazalete Metálico", 200000],
+        ["Evans Jayden", "Reloj Evans Jayden con Tres Subesferas y Brazalete Metálico", 255000],
+        ["Evans Jayden", "Reloj Evans Jayden con Esfera Abierta y Caja Tipo Barril", 310000],
+        ["Estilo Rolex", "Reloj Rolex con Brazalete Metálico y Fecha", 115000],
+        ["Estilo Rolex", "Reloj Rolex con Pedrería y Brazalete Metálico", 120000],
+        ["Estilo Rolex", "Reloj Rolex con Esfera de Puntos y Bisel Numerado", 130000],
+        ["Estilo Rolex", "Reloj Rolex Datejust con Bisel Liso y Brazalete Metálico", 130000],
+        ["Estilo Rolex", "Reloj Rolex Submariner con Bisel Numerado", 130000],
+        ["Estilo Rolex", "Reloj Rolex Cosmograph con Escala Taquimétrica y Esfera Abierta", 145000],
+        ["Estilo Rolex", "Reloj Rolex con Bisel Estriado y Esfera Abierta", 145000],
+        ["Estilo Rolex", "Reloj Rolex con Pedrería en Bisel y Brazalete", 150000],
+        ["Estilo Rolex", "Relojes Rolex en Pareja con Brazalete Metálico", 190000],
+        ["Estilo Cartier", "Relojes Cartier en Pareja con Números Romanos", 195000],
+        ["Estilo Cartier", "Relojes Estilo Cartier Plateados (Números Romanos y Manecillas Azules)", 195000],
+        ["Otros", "Reloj Deportivo Negro con Detalles Rojos y Verdes", 200000],
+        ["Otros", "Referencia genérica listada como \"reloj\"", 550000]
+      ];
+
+      var palettes = ["sand", "blue", "rust", "lilac", "olive", "sky"];
+      var filters = document.querySelectorAll(".filter-chip");
+      var productGrid = document.getElementById("product-grid");
+      var brandFilter = document.getElementById("brand-filter");
+      var search = document.getElementById("search");
+      var emptyState = document.getElementById("empty-state");
+      var productCount = document.getElementById("product-count");
+      var activeFilter = "todos";
+      var selectionCount = 0;
+      var toast = document.getElementById("toast");
+      var toastTimer;
+
+      function categoryFor(name) {
+        var text = name.toLocaleLowerCase("es");
+        if (/(deportiv|taquim|cron[oó]grafo|subesferas|bisel numerado|correa flexible|correa perforada|tonneau|silicona|caucho|cuero)/.test(text)) {
+          return "deportivo";
+        }
+        if (/(esquelet|skeleton|calad|abiert|esfera en x|geom[eé]tric|cuadrad|rectangular|angular|caja transparente|caja de bordes|asim[eé]tric|diseño de panal|esfera en capas|calavera|octagonal)/.test(text)) {
+          return "moderno";
+        }
+        return "clasico";
+      }
+
+      function watchSvg(index) {
+        var cases = [
+          '<circle class="case" cx="120" cy="140" r="70"/><circle class="dial" cx="120" cy="140" r="61"/><circle class="ring" cx="120" cy="140" r="52"/>',
+          '<rect class="case" x="55" y="75" width="130" height="130" rx="30"/><rect class="dial" x="64" y="84" width="112" height="112" rx="24"/><rect class="ring" x="73" y="93" width="94" height="94" rx="18"/>',
+          '<path class="case" d="M88 72h64l38 38v60l-38 38H88l-38-38v-60z"/><path class="dial" d="M96 84h48l34 34v44l-34 34H96l-34-34v-44z"/><circle class="ring" cx="120" cy="140" r="43"/>',
+          '<path class="case" d="M77 81q0-12 17-12h52q17 0 17 12l18 37v44l-18 37q0 12-17 12H94q-17 0-17-12l-18-37v-44z"/><path class="dial" d="M88 88h64l13 39v26l-13 39H88l-13-39v-26z"/><circle class="ring" cx="120" cy="140" r="43"/>'
+        ];
+        var face = '<g class="marks"><path d="M120 96v9m0 70v9m-45-44h9m72 0h9m-76-32 6 6m50 50 6 6m0-62-6 6m-50 50-6 6"/></g><path class="hands" d="M120 140v-29m0 29 22 13"/><circle class="pin" cx="120" cy="140" r="4"/>';
+        var extra = index % 3 === 0
+          ? '<circle class="subdial" cx="120" cy="160" r="12"/><path class="subhand" d="M120 160v-8"/>'
+          : index % 3 === 1
+            ? '<circle class="subdial" cx="101" cy="157" r="10"/><circle class="subdial" cx="139" cy="157" r="10"/>'
+            : '<path class="decoration" d="M120 110v-13m30 43h13m-43 30v13m-30-43H77m23-22 8 8m24 24 8 8"/> ';
+        return '<svg class="product-watch" viewBox="0 0 240 280" aria-hidden="true" focusable="false">' +
+          '<path class="strap" d="M91 7h58l12 88H79zM79 185h82l-12 88H91z"/>' +
+          '<path class="strap-detail" d="M104 19h32l7 62h-46zM96 204h48l-8 55h-32z"/>' +
+          cases[index % cases.length] + face + extra + '</svg>';
+      }
+
+      function createProduct(product, index) {
+        var brand = product[0];
+        var name = product[1];
+        var category = categoryFor(name);
+        var article = document.createElement("article");
+        article.className = "product-card";
+        article.dataset.category = category;
+        article.dataset.brand = brand;
+        article.dataset.search = (brand + " " + name).toLocaleLowerCase("es");
+
+        var image = document.createElement("div");
+        image.className = "product-image palette-" + palettes[index % palettes.length];
+        var brandTag = document.createElement("span");
+        brandTag.className = "product-tag";
+        brandTag.textContent = brand;
+        image.appendChild(brandTag);
+        image.insertAdjacentHTML("beforeend", watchSvg(index));
+        var photo = document.createElement("img");
+        photo.className = "product-photo";
+        photo.alt = "Fotografía del producto: " + name;
+        photo.loading = "lazy";
+        photo.decoding = "async";
+        photo.addEventListener("load", function () {
+          image.classList.add("has-photo");
+        });
+        photo.addEventListener("error", function () {
+          photo.hidden = true;
+        });
+        photo.src = "assets/images/products/" + ("00" + (index + 1)).slice(-3) + ".jpg";
+        image.appendChild(photo);
+        var imageIndex = document.createElement("span");
+        imageIndex.className = "image-index";
+        imageIndex.textContent = "K—" + ("00" + (index + 1)).slice(-3);
+        image.appendChild(imageIndex);
+        article.appendChild(image);
+
+        var info = document.createElement("div");
+        info.className = "product-info";
+        var titleWrap = document.createElement("div");
+        var type = document.createElement("p");
+        type.className = "product-type";
+        type.textContent = category === "deportivo" ? "ESTILO · DEPORTIVO" : category === "moderno" ? "ESTILO · MODERNO" : "ESTILO · CLÁSICO";
+        var title = document.createElement("h3");
+        title.textContent = name;
+        titleWrap.appendChild(type);
+        titleWrap.appendChild(title);
+        var price = document.createElement("p");
+        price.className = "product-price";
+        price.appendChild(document.createTextNode("$" + new Intl.NumberFormat("es-CO").format(product[2]) + " "));
+        var currency = document.createElement("small");
+        currency.textContent = "COP";
+        price.appendChild(currency);
+        info.appendChild(titleWrap);
+        info.appendChild(price);
+        article.appendChild(info);
+
+        var addButton = document.createElement("button");
+        addButton.className = "add-button";
+        addButton.type = "button";
+        addButton.setAttribute("aria-label", "Añadir " + name + " a tu selección");
+        addButton.appendChild(document.createTextNode("Añadir a mi selección "));
+        var plus = document.createElement("span");
+        plus.textContent = "+";
+        addButton.appendChild(plus);
+        addButton.addEventListener("click", function () {
+          selectionCount += 1;
+          document.getElementById("bag-count").textContent = String(selectionCount);
+          toast.textContent = name + " añadido a tu selección";
+          toast.classList.add("is-visible");
+          window.clearTimeout(toastTimer);
+          toastTimer = window.setTimeout(function () {
+            toast.classList.remove("is-visible");
+          }, 2400);
+        });
+        article.appendChild(addButton);
+        return article;
+      }
+
+      productGrid.replaceChildren();
+      productData.forEach(function (product, index) {
+        productGrid.appendChild(createProduct(product, index));
+      });
+      productCount.textContent = String(productData.length);
+
+      var brands = [];
+      productData.forEach(function (product) {
+        if (brands.indexOf(product[0]) === -1) brands.push(product[0]);
+      });
+      brands.forEach(function (brand) {
+        var option = document.createElement("option");
+        option.value = brand;
+        option.textContent = brand;
+        brandFilter.appendChild(option);
+      });
+
+      var filters = document.querySelectorAll(".filter-chip");
+      var products = productGrid.querySelectorAll(".product-card");
+
+      function updateProducts() {
+        var query = search.value.trim().toLocaleLowerCase("es");
+        var selectedBrand = brandFilter.value;
+        var visible = 0;
+
+        products.forEach(function (product) {
+          var matchesCategory = activeFilter === "todos" || product.dataset.category === activeFilter;
+          var matchesBrand = selectedBrand === "todas" || product.dataset.brand === selectedBrand;
+          var matchesSearch = product.dataset.search.indexOf(query) !== -1;
+          var show = matchesCategory && matchesBrand && matchesSearch;
+          product.hidden = !show;
+          if (show) visible += 1;
+        });
+        emptyState.hidden = visible !== 0;
+      }
+
+      filters.forEach(function (button) {
+        button.addEventListener("click", function () {
+          activeFilter = button.dataset.filter;
+          filters.forEach(function (filter) {
+            var active = filter === button;
+            filter.classList.toggle("is-active", active);
+            filter.setAttribute("aria-pressed", String(active));
+          });
+          updateProducts();
+        });
+      });
+      brandFilter.addEventListener("change", updateProducts);
+      search.addEventListener("input", updateProducts);
+    }());
+  </script>
+</body>
+</html>
