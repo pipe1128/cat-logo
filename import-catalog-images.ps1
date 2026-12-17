@@ -38,7 +38,7 @@ foreach ($prefix in $aliases.Values | Sort-Object -Unique) {
   $filesByPrefix[$prefix] = $match.Name
 }
 
-$htmlPath = Join-Path $projectRoot 'inicio.html'
+$htmlPath = Join-Path $projectRoot 'index.html'
 $productNames = New-Object 'System.Collections.Generic.List[string]'
 foreach ($line in [System.IO.File]::ReadAllLines($htmlPath, [System.Text.Encoding]::UTF8)) {
   if ($line -match '^\s*\["[^"]+",\s*"(?<name>.*)",\s*\d+\],?$') {
@@ -48,14 +48,40 @@ foreach ($line in [System.IO.File]::ReadAllLines($htmlPath, [System.Text.Encodin
 
 $mapping = New-Object 'System.Collections.Generic.List[object]'
 $usedFiles = @{}
+$normalizeName = {
+  param([string]$Text)
+  $decomposed = $Text.Normalize([System.Text.NormalizationForm]::FormD)
+  $plain = New-Object System.Text.StringBuilder
+  foreach ($character in $decomposed.ToCharArray()) {
+    $category = [System.Globalization.CharUnicodeInfo]::GetUnicodeCategory($character)
+    if ($category -ne [System.Globalization.UnicodeCategory]::NonSpacingMark) {
+      [void]$plain.Append($character)
+    }
+  }
+  return (($plain.ToString() -replace '[^a-zA-Z0-9]+', ' ').Trim().ToLowerInvariant())
+}
+$filesByNormalizedTitle = @{}
+foreach ($title in $filesByTitle.Keys) {
+  $normalizedTitle = & $normalizeName $title
+  if (-not $filesByNormalizedTitle.ContainsKey($normalizedTitle)) {
+    $filesByNormalizedTitle[$normalizedTitle] = $filesByTitle[$title]
+  }
+}
 for ($index = 0; $index -lt $productNames.Count; $index++) {
   $name = $productNames[$index]
   if ($aliases.ContainsKey($name)) {
     $source = $filesByPrefix[$aliases[$name]]
+  } elseif ($name.StartsWith('Referencia gen')) {
+    $source = $filesByPrefix['089_']
   } elseif ($filesByTitle.ContainsKey($name)) {
     $source = $filesByTitle[$name]
   } else {
-    throw "No ZIP image matched catalog item: $name"
+    $normalizedName = & $normalizeName $name
+    if ($filesByNormalizedTitle.ContainsKey($normalizedName)) {
+      $source = $filesByNormalizedTitle[$normalizedName]
+    } else {
+      throw "No ZIP image matched catalog item: $name"
+    }
   }
   if ($usedFiles.ContainsKey($source)) {
     throw "Image was matched to more than one product: $source"
@@ -77,10 +103,7 @@ if ($mapping.Count -ne 112) {
 }
 
 $destinationDir = Join-Path $projectRoot 'assets\images\products'
-if (Test-Path -LiteralPath $destinationDir) {
-  throw "Destination already exists; refusing to overwrite: $destinationDir"
-}
-New-Item -ItemType Directory -Path $destinationDir | Out-Null
+New-Item -ItemType Directory -Path $destinationDir -Force | Out-Null
 foreach ($item in $mapping) {
   $filename = '{0:D3}.jpg' -f $item.Index
   Copy-Item -LiteralPath $item.Source -Destination (Join-Path $destinationDir $filename)
